@@ -36,6 +36,7 @@ fc-cache -fv
 - Press `Win + L` to perform `Lock Screen` ( Using `Hyprlock` with customized `key-bindings` )
 - Press `Crtl + Space` to switch `Language Input` ( Using `Fctix 5` )
 - Press `Win + Shift + S` to toggle screenshot ( Using `Grim` )
+- Press `Win + E` to toggle your `File Manager` ( Using `Nautilus` or `Luciole` )
 
 <br>
 
@@ -769,6 +770,20 @@ rm -rf ~/.config/quickshell
 
 <br>
 
+## Luciole
+- A `File Manager` made by `Noctalia`
+```bash
+yay -S luciole-git
+```
+- You may also change the `keybindings` for using `Luciole` as your default `File Manager`
+```bash
+---------------------
+---- KEYBINDINGS ----
+---------------------
+
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("luciole")) -- This is for using Luciole
+```
+
 ## Final Hyprland Config
 - **Gaps:** Set `gaps_in` and `gaps_out` to `0` for a seamless, gapless layout.
 - **Mouse Sensitivity:** Adjusted sensitivity to `0.5` for smoother cursor control.    
@@ -1139,7 +1154,8 @@ hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd("kitty"))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager)) -- This is for using Nautilus
+-- hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("luciole")) -- This is for using Luciole
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 -- hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
