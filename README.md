@@ -44,6 +44,7 @@ fc-cache -fv
 <br>
 
 ## Walker (App Launcher)
+![Walker](images/Walker.png)
 - Install dependencies
 ```bash
 yay -S walker-bin elephant-bin
@@ -250,6 +251,7 @@ hyprctl reload
 <br>
 
 ## Kitty Configs
+![Kitty](images/Kitty.png)
 - Install `Inter Font`
 ```bash
 sudo pacman -S --noconfirm inter-font
