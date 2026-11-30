@@ -671,9 +671,25 @@ sudo pacman -S bluez
 ## Quickshell (Optional)
 - Installation
 ```bash
-sudo pacman -S quickshell
-# or
-yay -S quickshell
+# Install dependencies
+sudo pacman -S --needed devtools base-devel git cmake make ninja less cli11 
+
+# Update system
+sudo pacman -Syu
+
+# Create package workspace
+mkdir -p ~/arch-packages
+cd ~/arch-packages
+
+# Clone Quickshell repository
+pkgctl repo clone --protocol=https quickshell
+
+# Build and install
+cd ~/arch-packages/quickshell
+makepkg -si
+
+# Launch Quickshell
+quickshell
 ```
 - Add `quickshell` to your `---- AUTOSTART ----` section in `hyprland.lua`
 ```bash
