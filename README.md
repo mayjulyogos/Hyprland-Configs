@@ -669,7 +669,7 @@ sudo pacman -S bluez
 <br>
 
 ## Quickshell (Optional)
-- Installation
+### Installation
 ```bash
 # Install dependencies
 sudo pacman -S --needed devtools base-devel git cmake make ninja less cli11 
@@ -691,6 +691,10 @@ makepkg -si
 # Launch Quickshell
 quickshell
 ```
+
+<br>
+
+### Setup
 - Add `quickshell` to your `---- AUTOSTART ----` section in `hyprland.lua`
 ```bash
 -------------------
@@ -722,6 +726,37 @@ mkdir quickshell
 cd quickshell
 
 nano shell.qml
+```
+
+<br>
+
+### Management
+- Update `Quickshell`
+```bash
+# Update your system
+sudo pacman -Syu --noconfirm
+
+# Pull the latest Packing Files
+# (Note: If git pull tells you "Already up to date.", then no newer version has been pushed to the repository yet.)
+cd ~/arch-packages/quickshell
+git pull
+
+# Rebuild and Install the updated package
+makepkg -sic
+```
+- Uninstall `Quickshell`
+```bash
+# Remove Quickshell and its debug package
+sudo pacman -Rns --noconfirm quickshell quickshell-debug
+
+# Remove orphaned dependencies
+sudo pacman -Rns --noconfirm $(pacman -Qtdq)
+
+# Delete local workspace file
+rm -rf ~/arch-packages/quickshell
+
+# Delete Quickshell Config files
+rm -rf ~/.config/quickshell
 ```
 
 <br>
