@@ -669,6 +669,7 @@ sudo pacman -S bluez
 <br>
 
 ## Quickshell (Optional)
+![Quickshell](images/Quickshell.png)
 ### Installation
 ```bash
 # Install dependencies
