@@ -396,6 +396,7 @@ sudo systemctl enable --now upower.service
 <br>
 
 ## Hyprlock
+![Hyprlock](images/HyprLock.png)
 - Installation
 ```bash
 sudo pacman -S hyprlock
