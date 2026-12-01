@@ -1,3 +1,4 @@
+
 import Quickshell
 import Quickshell.Hyprland
 import QtQuick
@@ -7,7 +8,8 @@ Rectangle {
     implicitWidth: row.implicitWidth + 35
     implicitHeight: 30
     radius: height / 2
-    color: '#6061B6'
+    color: '#50aa64'
+    // color: '#6061B6'
 
     RowLayout {
         id: row
@@ -27,7 +29,7 @@ Rectangle {
                 implicitHeight: implicitWidth
                 radius: width / 2
 
-                color: isActive ? "transparent" : (isOccupied ? '#C9B5E0' : '#00105B')
+                color: isActive ? "transparent" : (isOccupied ? '#8af6b0' : '#00105B')
                 border.width: isActive ? 2 : 0
                 border.color: '#ffffff'
 
