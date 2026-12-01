@@ -127,13 +127,13 @@ Scope {
         }
 
         // GPU
-	/*
+	    /*
         Poller {
             id: gpu
             command: "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits"
             interval: 2000
         }
-	*/
+	    */
 
 
 
@@ -144,7 +144,10 @@ Scope {
             radius: height / 2
             anchors.topMargin: 2.5
             anchors.bottomMargin: 2.5
-            color: Qt.alpha("#D5E8E6", 1)
+            color: Qt.alpha("#000000", 0.8)
+            // color: ("transparent")
+            // color: Qt.alpha("#D5E8E6", 1)
+            // color: Qt.alpha('#56e374', 0.8)
 
 
 
@@ -157,21 +160,23 @@ Scope {
 
                 Workspace {}
 
-		// Media
+		        // Media
                 Pill {
-                    icon: ""
+                    icon: ""
+                    // icon: ""
                     maxLabelWidth: 200
                     label: bar.player ? `${bar.player.trackArtist || "Unknown"} - ${bar.player.trackTitle || ""}` : "Nothing Playing"
+                    iconColor: "#080616"
                 }
 
-		// GPU
+		        // GPU
                 /*
-		Pill {
+		        Pill {
                     icon: ""
                     label: gpu.value + "%"
                     iconColor: "#ceb09a"
                 }
-		*/
+		        */
             }
 
 
@@ -181,10 +186,10 @@ Scope {
                 anchors.centerIn: parent
         
                 // Time and Date
-		Pill {
+		        Pill {
                     id: datePill
                     label: Qt.formatDateTime(clock.date, "hh:mm AP")
-		    // label: Qt.formatDateTime(clock.date, "ddd MMM dd hh:mm AP")
+		            // label: Qt.formatDateTime(clock.date, "ddd MMM dd hh:mm AP")
                     iconColor: "#f5e2c5"
                 }
             }
@@ -198,32 +203,44 @@ Scope {
                 anchors.rightMargin: 10
                 spacing: 10
 
-		// Volume
+		        // Volume
                 Pill {
                     icon: ""
                     label: vol.value + "%"
-                    iconColor: "#FFEDF3"
+                    iconColor: "#080616"
+                    // iconColor: "#091540"
+                    // iconColor: "#1E3B2F"
+                    // iconColor: "#FFEDF3"
                 }
 	
-		// Brightness
+		        // Brightness
                 Pill {
                     icon: ""
                     label: brightness.value + "%"
-                    iconColor: "#ADEED9"
+                    iconColor: "#1A1953"
+                    // iconColor: "#1B2CC1"
+                    // iconColor: "#7F8C6A"
+                    // iconColor: "#ADEED9"
                 }
 
-		// Network
+		        // Network
                 Pill {
                     icon: ""
                     label: net.value
-                    iconColor: "#56DFCF"
+                    iconColor: "#162E93"
+                    // iconColor: "#7692FF"
+                    // iconColor: "#C8B48A"
+                    // iconColor: "#56DFCF"
                 }
 
-		// RAM
+		        // RAM
                 Pill {
                     icon: ""
                     label: ram.value
-                    iconColor: "#6BEFA2"
+                    iconColor: "#2F2FE4"
+                    // iconColor: "#ABD2FA"
+                    // iconColor: "#F5F0E6"
+                    // iconColor: "#6BEFA2"
                 }
             }
         }
