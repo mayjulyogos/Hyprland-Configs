@@ -770,7 +770,7 @@ rm -rf ~/.config/quickshell
 
 <br>
 
-## Luciole
+## Luciole ( File Manager )
 - A `File Manager` made by `Noctalia`
 ```bash
 yay -S luciole-git
@@ -783,6 +783,12 @@ yay -S luciole-git
 
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("luciole")) -- This is for using Luciole
 ```
+
+<br>
+
+---
+
+<br>
 
 ## Final Hyprland Config
 - **Gaps:** Set `gaps_in` and `gaps_out` to `0` for a seamless, gapless layout.
