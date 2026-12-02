@@ -103,6 +103,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("fcitx5 -d")
     hl.exec_cmd("flatpak run com.github.wwmm.easyeffects --gapplication-service")
     hl.exec_cmd("quickshell")
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 
     -- Set GTK3 apps (e.g., Thunar) to a specific dark theme
     hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'")
@@ -120,14 +121,9 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-
--- Fcitx5 Framework Input Rules
--- hl.env("IMMODULE", "fcitx")
--- hl.env("XMODIFIERS", "@im=fcitx")
--- hl.env("GTK_IM_MODULE", "fcitx")
--- hl.env("QT_IM_MODULE", "fcitx")
--- hl.env("SDL_IM_MODULE", "fcitx")
--- hl.env("GLFW_IM_MODULE", "ibus") -- Fallback for specific GLFW windows
+hl.exec_cmd("export GBM_BACKEND=nvidia-drm")
+hl.exec_cmd("export __GLX_VENDOR_LIBRARY_NAME=nvidia")
+hl.exec_cmd("export LIBVA_DRIVER_NAME=nvidia")
 
 
 
@@ -362,7 +358,7 @@ hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd("kitty"))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("luciole")) -- This is for using Luciole
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 -- hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -428,6 +424,19 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("walker"))
 
 -- Toggle Fullscreen
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+
+-- Minimize Window
+hl.bind("SUPER + D", function ()
+    if hl.get_workspace("special:minimized") then
+        -- Restore: move window from special workspace to current active workspace
+        hl.dispatch(hl.dsp.window.move({ workspace = hl.get_active_workspace(), window = "tag:minimized" }))
+        hl.dispatch(hl.dsp.window.clear_tags({ window = "tag:minimized" }))
+    else
+        -- Minimize: tag current window and move to special workspace
+        hl.dispatch(hl.dsp.window.tag({ tag = "minimized", window = hl.get_active_window() }))
+        hl.dispatch(hl.dsp.window.move({ workspace = "special:minimized", follow = false }))
+    end
+end)   
 
 
 
