@@ -35,7 +35,9 @@ fc-cache -fv
 - Press `Win + M` to exit `Hyprland`
 - Press `Win + L` to perform `Lock Screen` ( Using `Hyprlock` with customized `key-bindings` )
 - Press `Crtl + Space` to switch `Language Input` ( Using `Fctix 5` )
-- Press `Win + Shift + S` to toggle screenshot ( Using `Grim` )
+- Press `Win + Ctrl + S` to toggle screenshot ( Using `Hyprcapture` )
+- Press `win + Shift + W` to screenshot `windows` (Using `Hyprcapture`)
+- Press `win + Shift + F` to screenshot `whole screen` (Using `Hyprcapture`
 - Press `Win + E` to toggle your `File Manager` ( Using `Nautilus` or `Luciole` )
 
 <br>
