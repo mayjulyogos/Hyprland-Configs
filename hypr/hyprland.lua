@@ -48,7 +48,8 @@ hl.monitor({
     mode = "2560x1440@144",
     position = "auto-up",
     scale = "1",
-    transform = 2
+    transform = 0
+    -- transform = 2
 })
 
 -- Disable Auto HDR
@@ -412,18 +413,42 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 -- Hyprlock
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 
+
+
 -- Screenshot
 -- Grim
 -- Super + Shift + S: Region capture to clipboard
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim -g \"$(slurp)\" - | tee /home/arch/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'"))
+-- hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim -g \"$(slurp)\" - | tee /home/arch/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'"))
 -- Shift + Print: Full screen capture saved to ~/Pictures/Screenshots
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png'"))
+-- hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png'"))
+
+
+
+-- HyprCapture
+hl.bind("SUPER + SHIFT + s", hl.plugin.hyprcapture.open)
+hl.bind("SUPER + CTRL + s", hl.plugin.hyprcapture.open_editor)
+
+-- Screenshot Windows
+hl.bind("SUPER + SHIFT + w", function()
+    hl.plugin.hyprcapture.open("window")
+end)
+
+-- Screenshot Fullscreen
+hl.bind("SUPER + SHIFT + f", function()
+    hl.plugin.hyprcapture.open("fullscreen")
+end)
+
+
 
 -- Walker
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("walker"))
 
+
+
 -- Toggle Fullscreen
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+
+
 
 -- Minimize Window
 hl.bind("SUPER + D", function ()
