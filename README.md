@@ -630,6 +630,66 @@ hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim ~/Pictures/$(date +%Y-
 
 <br>
 
+## Hyprcapture
+### Install Hyprpm
+```bash
+sudo pacman -S --noconfirm hyprpm
+```
+
+<br>
+
+### Install Dependencies
+```bash
+sudo pacman -Syu --noconfirm base-devel cmake git cpio \
+    hyprland nlohmann-json openssl icu curl lua glib2 \
+    qt6-base qt6-svg qt6-wayland layer-shell-qt \
+    pipewire libpipewire fftw libpulse ffmpeg wl-clipboard
+
+# For Sound Recording
+sudo pacman -S --noconfirm pipewire-pulse wireplumber
+```
+
+<br>
+
+### Install Hyprcapture
+```bash
+hyprpm update
+hyprpm add https://github.com/gfhdhytghd/HyprCapture
+hyprpm enable hyprcapture
+hyprpm reload
+```
+
+<br>
+
+### Key bindings
+#### 1. Open the `hyprland.lua` file
+```bash
+nano /home/arch/.config/hypr/hyprland.lua
+```
+#### 2. Paste these following lines into the file under `--- Key Bindings ---` section
+```text
+-- HyprCapture
+hl.bind("SUPER + SHIFT + s", hl.plugin.hyprcapture.open)
+hl.bind("SUPER + CTRL + s", hl.plugin.hyprcapture.open_editor)
+
+-- Screenshot Windows
+hl.bind("SUPER + SHIFT + w", function()
+    hl.plugin.hyprcapture.open("window")
+end)
+
+-- Screenshot Fullscreen
+hl.bind("SUPER + SHIFT + f", function()
+    hl.plugin.hyprcapture.open("fullscreen")
+end)
+```
+> Save and exit `nano` by pressing ` Ctrl + S ` and ` Ctrl + X `
+
+<br>
+
+---
+
+<br>
+
 ## Resolve lid switch via native lua eval ( Lid Switching Handling)
 - Add these following lines in `hyprland.lua` under your `---- Monitor ----` section to switch on and off your laptop lid automatically
 ```bash
