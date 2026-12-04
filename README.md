@@ -39,6 +39,8 @@ fc-cache -fv
 - Press `win + Shift + W` to screenshot `windows` (Using `Hyprcapture`)
 - Press `win + Shift + F` to screenshot `whole screen` (Using `Hyprcapture`
 - Press `Win + E` to toggle your `File Manager` ( Using `Nautilus` or `Luciole` )
+- Press `Win + F` to enter `full screen`
+- Press `Win + D` to hide `current window`
 
 <br>
 
