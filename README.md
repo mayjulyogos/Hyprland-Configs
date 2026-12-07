@@ -854,6 +854,39 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("luciole")) -- This is for using Luci
 
 <br>
 
+## Hyprmod
+> A native `GTK4/libadwaita` settings app for `Hyprland`
+### 1. Install UV Depedency
+```bash
+# Installation
+sudo pacman -S --noconfirm uv
+
+# Setup Environment Value
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+<br>
+
+### 2. Install Hyprmod
+```bash
+curl -LsSf https://raw.githubusercontent.com/BlueManCZ/hyprmod/main/install.sh | sh
+```
+
+<br>
+
+### 3. Verification
+```bash
+which hyprmod
+hyprmod --help
+```
+
+<br>
+
+---
+
+<br>
+
 ## Final Hyprland Config
 - **Gaps:** Set `gaps_in` and `gaps_out` to `0` for a seamless, gapless layout.
 - **Mouse Sensitivity:** Adjusted sensitivity to `0.5` for smoother cursor control.    
