@@ -856,6 +856,10 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("luciole")) -- This is for using Luci
 
 ## Hyprmod
 > A native `GTK4/libadwaita` settings app for `Hyprland`
+
+<br>
+
+![HyprMod](images/HyprMod.png)
 ### 1. Install UV Depedency
 ```bash
 # Installation
