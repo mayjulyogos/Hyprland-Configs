@@ -703,76 +703,19 @@ hl.monitor({
 ### Grim
 - Install Dependencies
 ```bash
-sudo pacman -S grim slurp wl-clipboard libnotify
+sudo pacman -S --noconfirm grim slurp wl-clipboard libnotify
+```
+### HyprShot
+```bash
+sudo pacman -S --noconfirm hyprshot
 ```
 - Paste these following lines into `Hyprland.lua` file under `---- KEYBINDINGS ----` section
 ```bash
--- Screenshot
--- Super + Shift + S: Region capture to clipboard
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim -g \"$(slurp)\" - | wl-copy'"))
--- Shift + Print: Full screen capture saved to ~/Pictures
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png'"))
+-- Screenshot using Hyprshot
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(
+    "hyprshot -m output -o /home/arch/Pictures/Screenshots"
+))
 ```
-
-<br>
-
----
-
-<br>
-
-## Hyprcapture (Optional)
-### Install Hyprpm
-```bash
-sudo pacman -S --noconfirm hyprpm
-```
-
-<br>
-
-### Install Dependencies
-```bash
-sudo pacman -Syu --noconfirm base-devel cmake git cpio \
-    hyprland nlohmann-json openssl icu curl lua glib2 \
-    qt6-base qt6-svg qt6-wayland layer-shell-qt \
-    pipewire libpipewire fftw libpulse ffmpeg wl-clipboard
-
-# For Sound Recording
-sudo pacman -S --noconfirm pipewire-pulse wireplumber
-```
-
-<br>
-
-### Install Hyprcapture
-```bash
-hyprpm update
-hyprpm add https://github.com/gfhdhytghd/HyprCapture
-hyprpm enable hyprcapture
-hyprpm reload
-```
-
-<br>
-
-### Key bindings
-#### 1. Open the `hyprland.lua` file
-```bash
-nano /home/arch/.config/hypr/hyprland.lua
-```
-#### 2. Paste these following lines into the file under `--- Key Bindings ---` section
-```text
--- HyprCapture
-hl.bind("SUPER + SHIFT + s", hl.plugin.hyprcapture.open)
-hl.bind("SUPER + CTRL + s", hl.plugin.hyprcapture.open_editor)
-
--- Screenshot Windows
-hl.bind("SUPER + SHIFT + w", function()
-    hl.plugin.hyprcapture.open("window")
-end)
-
--- Screenshot Fullscreen
-hl.bind("SUPER + SHIFT + f", function()
-    hl.plugin.hyprcapture.open("fullscreen")
-end)
-```
-> Save and exit `nano` by pressing ` Ctrl + S ` and ` Ctrl + X `
 
 <br>
 
@@ -973,6 +916,22 @@ hyprmod --help
 
 <br>
 
+### Uninstallation
+```bash
+curl -LsSf https://raw.githubusercontent.com/BlueManCZ/hyprmod/main/install.sh | sh -s -- --uninstall
+
+hyprmod --uninstall
+uv tool uninstall hyprmod
+
+
+
+# Remove environment variable
+sed -i '\|export PATH="$HOME/.local/bin:$PATH"|d' ~/.bashrc
+source ~/.bashrc
+```
+
+<br>
+
 ---
 
 <br>
@@ -1013,11 +972,9 @@ hyprmod --help
 hl.monitor({
     output   = "eDP-1",
     mode     = "1920x1200@180",
-    position = "0x0",
+    position = "auto",
     scale    = "1",
-    transform = 0,
-    vrr = 1,
-    cm = "srgb"
+    transform = 0
 })
 
 hl.monitor({
@@ -1092,8 +1049,6 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("flatpak run com.github.wwmm.easyeffects --gapplication-service")
     hl.exec_cmd("quickshell")
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("hyprpm update")
-    hl.exec_cmd("hyprpm reload hyprcapture")
 
     -- Set GTK3 apps (e.g., Thunar) to a specific dark theme
     hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'")
@@ -1163,8 +1118,8 @@ hl.config({
     },
 
     decoration = {
-        -- rounding       = 10,
-        -- rounding_power = 10,
+        rounding       = 10,
+        rounding_power = 10,
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
@@ -1178,7 +1133,7 @@ hl.config({
         },
 
         blur = {
-            enabled   = true,
+            enabled   = false,
             size      = 3,
             passes    = 1,
             vibrancy  = 0.1696,
@@ -1404,15 +1359,6 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 
 
 
--- Screenshot
--- Grim
--- Super + Shift + S: Region capture to clipboard
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim -g \"$(slurp)\" - | tee /home/arch/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'"))
--- Shift + Print: Full screen capture saved to ~/Pictures/Screenshots
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png'"))
-
-
-
 -- Walker
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("walker"))
 
@@ -1434,7 +1380,12 @@ hl.bind("SUPER + D", function ()
         hl.dispatch(hl.dsp.window.tag({ tag = "minimized", window = hl.get_active_window() }))
         hl.dispatch(hl.dsp.window.move({ workspace = "special:minimized", follow = false }))
     end
-end)   
+end)
+
+-- Screenshot using Hyprshot
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(
+    "hyprshot -m output -o /home/arch/Pictures/Screenshots"
+))
 
 
 
@@ -1486,7 +1437,4 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
-
--- HyprMod managed settings
-require("hyprland-gui")
 ```
