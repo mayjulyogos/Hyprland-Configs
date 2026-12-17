@@ -174,8 +174,8 @@ hl.config({
     },
 
     decoration = {
-        -- rounding       = 2,
-        -- rounding_power = 10,
+        rounding       = 5,
+        rounding_power = 10,
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
@@ -415,31 +415,6 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 
 
 
--- Screenshot
--- Grim
--- Super + Shift + S: Region capture to clipboard
--- hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim -g \"$(slurp)\" - | tee /home/arch/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'"))
--- Shift + Print: Full screen capture saved to ~/Pictures/Screenshots
--- hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png'"))
-
-
-
--- HyprCapture
-hl.bind("SUPER + SHIFT + s", hl.plugin.hyprcapture.open)
-hl.bind("SUPER + CTRL + s", hl.plugin.hyprcapture.open_editor)
-
--- Screenshot Windows
-hl.bind("SUPER + SHIFT + w", function()
-    hl.plugin.hyprcapture.open("window")
-end)
-
--- Screenshot Fullscreen
-hl.bind("SUPER + SHIFT + f", function()
-    hl.plugin.hyprcapture.open("fullscreen")
-end)
-
-
-
 -- Walker
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("walker"))
 
@@ -461,7 +436,12 @@ hl.bind("SUPER + D", function ()
         hl.dispatch(hl.dsp.window.tag({ tag = "minimized", window = hl.get_active_window() }))
         hl.dispatch(hl.dsp.window.move({ workspace = "special:minimized", follow = false }))
     end
-end)   
+end)
+
+-- Screenshot using Hyprshot
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(
+    "hyprshot -m output -o /home/arch/Pictures/Screenshots"
+))
 
 
 
