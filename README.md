@@ -35,9 +35,7 @@ fc-cache -fv
 - Press `Win + M` to exit `Hyprland`
 - Press `Win + L` to perform `Lock Screen` ( Using `Hyprlock` with customized `key-bindings` )
 - Press `Crtl + Space` to switch `Language Input` ( Using `Fctix 5` )
-- Press `Win + Ctrl + S` to toggle screenshot ( Using `Hyprcapture` )
-- Press `win + Shift + W` to screenshot `windows` (Using `Hyprcapture`)
-- Press `win + Shift + F` to screenshot `whole screen` (Using `Hyprcapture`
+- Press `Win + shift + S` to toggle screenshot ( Using `Hyprcapture` )
 - Press `Win + E` to toggle your `File Manager` ( Using `Nautilus` or `Luciole` )
 - Press `Win + F` to enter `full screen`
 - Press `Win + D` to hide `current window`
@@ -386,7 +384,7 @@ sudo pacman -S pavucontrol
 
 <br>
 
-# Battery Info
+## Battery Info
 - Ensure `upower` Daemon is Running
 ```bash
 # Check UPower Status
@@ -722,7 +720,7 @@ hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim ~/Pictures/$(date +%Y-
 
 <br>
 
-## Hyprcapture
+## Hyprcapture (Optional)
 ### Install Hyprpm
 ```bash
 sudo pacman -S --noconfirm hyprpm
@@ -1015,9 +1013,11 @@ hyprmod --help
 hl.monitor({
     output   = "eDP-1",
     mode     = "1920x1200@180",
-    position = "auto",
+    position = "0x0",
     scale    = "1",
-    transform = 0
+    transform = 0,
+    vrr = 1,
+    cm = "srgb"
 })
 
 hl.monitor({
@@ -1035,7 +1035,8 @@ hl.monitor({
     mode = "2560x1440@144",
     position = "auto-up",
     scale = "1",
-    transform = 2
+    transform = 0
+    -- transform = 2
 })
 
 -- Disable Auto HDR
@@ -1090,6 +1091,9 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("fcitx5 -d")
     hl.exec_cmd("flatpak run com.github.wwmm.easyeffects --gapplication-service")
     hl.exec_cmd("quickshell")
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+    hl.exec_cmd("hyprpm update")
+    hl.exec_cmd("hyprpm reload hyprcapture")
 
     -- Set GTK3 apps (e.g., Thunar) to a specific dark theme
     hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'")
@@ -1107,14 +1111,9 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-
--- Fcitx5 Framework Input Rules
--- hl.env("IMMODULE", "fcitx")
--- hl.env("XMODIFIERS", "@im=fcitx")
--- hl.env("GTK_IM_MODULE", "fcitx")
--- hl.env("QT_IM_MODULE", "fcitx")
--- hl.env("SDL_IM_MODULE", "fcitx")
--- hl.env("GLFW_IM_MODULE", "ibus") -- Fallback for specific GLFW windows
+hl.exec_cmd("export GBM_BACKEND=nvidia-drm")
+hl.exec_cmd("export __GLX_VENDOR_LIBRARY_NAME=nvidia")
+hl.exec_cmd("export LIBVA_DRIVER_NAME=nvidia")
 
 
 
@@ -1164,7 +1163,7 @@ hl.config({
     },
 
     decoration = {
-        -- rounding       = 2,
+        -- rounding       = 10,
         -- rounding_power = 10,
 
         -- Change transparency of focused and unfocused windows
@@ -1172,7 +1171,7 @@ hl.config({
         inactive_opacity = 1.0,
 
         shadow = {
-            enabled      = true,
+            enabled      = false,
             range        = 4,
             render_power = 3,
             color        = 0xee1a1a1a,
@@ -1349,8 +1348,7 @@ hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd("kitty"))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager)) -- This is for using Nautilus
--- hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("luciole")) -- This is for using Luciole
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("luciole")) -- This is for using Luciole
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 -- hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -1404,6 +1402,8 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 -- Hyprlock
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 
+
+
 -- Screenshot
 -- Grim
 -- Super + Shift + S: Region capture to clipboard
@@ -1411,11 +1411,30 @@ hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim -g \"$(slurp)\" - | te
 -- Shift + Print: Full screen capture saved to ~/Pictures/Screenshots
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("sh -c 'grim ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png'"))
 
+
+
 -- Walker
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("walker"))
 
+
+
 -- Toggle Fullscreen
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+
+
+
+-- Minimize Window
+hl.bind("SUPER + D", function ()
+    if hl.get_workspace("special:minimized") then
+        -- Restore: move window from special workspace to current active workspace
+        hl.dispatch(hl.dsp.window.move({ workspace = hl.get_active_workspace(), window = "tag:minimized" }))
+        hl.dispatch(hl.dsp.window.clear_tags({ window = "tag:minimized" }))
+    else
+        -- Minimize: tag current window and move to special workspace
+        hl.dispatch(hl.dsp.window.tag({ tag = "minimized", window = hl.get_active_window() }))
+        hl.dispatch(hl.dsp.window.move({ workspace = "special:minimized", follow = false }))
+    end
+end)   
 
 
 
@@ -1467,4 +1486,7 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+-- HyprMod managed settings
+require("hyprland-gui")
 ```
