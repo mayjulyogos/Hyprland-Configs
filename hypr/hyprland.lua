@@ -174,8 +174,8 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
-        rounding_power = 10,
+        -- rounding       = 10,
+        -- rounding_power = 10,
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
