@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell.Services.Mpris
 import Quickshell.Hyprland
 import Quickshell.Io
+import QtQuick.Effects
 
 Scope {
     // Keep track of hover state globally between the sensor and the bar
@@ -57,9 +58,12 @@ Scope {
         margins {
             top: 10
             left: 10
-            right: 10
+	        right: 10
+	        // left: 15
+            // right: 15
         }
-        implicitHeight: 50
+	    implicitHeight: 45
+        // implicitHeight:60
         color: "transparent"
 
 
@@ -137,17 +141,28 @@ Scope {
 
 
 
-        // Background Color
+	// Background Color
         Rectangle {
+            id: barPill
             anchors.fill: parent
-            width: parent.width
             radius: height / 2
-            anchors.topMargin: 2.5
-            anchors.bottomMargin: 2.5
-            color: Qt.alpha("#000000", 0.8)
-            // color: ("transparent")
-            // color: Qt.alpha("#D5E8E6", 1)
-            // color: Qt.alpha('#56e374', 0.8)
+            // anchors.topMargin: 5
+            // anchors.bottomMargin: 5 // Extra bottom space so the downward shadow doesn't clip
+            color: Qt.alpha("#31008d", 1)
+            // color: Qt.alpha("#7692FF", 1)
+            // color: Qt.alpha("#A0B4CD", 1)
+
+	        /*
+            RectangularShadow {
+                anchors.fill: barPill
+                z: -1
+                radius: barPill.radius
+                blur: 12
+                spread: 1
+                color: "#000000"
+                offset: Qt.vector2d(0, 4)
+            }
+	        */
 
 
 
@@ -166,7 +181,10 @@ Scope {
                     // icon: ""
                     maxLabelWidth: 200
                     label: bar.player ? `${bar.player.trackArtist || "Unknown"} - ${bar.player.trackTitle || ""}` : "Nothing Playing"
-                    iconColor: "#080616"
+                    iconColor: "#FFF1F1"
+                    // iconColor: "#000000"
+                    // iconColor: "#F0EFE0"
+                    // iconColor: "#080616"
                 }
 
 		        // GPU
@@ -207,7 +225,12 @@ Scope {
                 Pill {
                     icon: ""
                     label: vol.value + "%"
-                    iconColor: "#080616"
+                    iconColor: "#FFF1F1"
+                    // iconColor: "#610094"
+                    // iconColor: "#EFECE3"
+                    // iconColor: "#C4F7CA"
+                    // iconColor: "#2F2FE4"
+		            // iconColor: "#080616"
                     // iconColor: "#091540"
                     // iconColor: "#1E3B2F"
                     // iconColor: "#FFEDF3"
@@ -217,7 +240,12 @@ Scope {
                 Pill {
                     icon: ""
                     label: brightness.value + "%"
-                    iconColor: "#1A1953"
+                    iconColor: "#E9B3FB"
+		            // iconColor: "#3F0071"
+                    // iconColor: "#8FABD4"
+                    // iconColor: "#D8FFC5"
+                    // iconColor: "#162E93"
+                    // iconColor: "#1A1953"
                     // iconColor: "#1B2CC1"
                     // iconColor: "#7F8C6A"
                     // iconColor: "#ADEED9"
@@ -227,7 +255,12 @@ Scope {
                 Pill {
                     icon: ""
                     label: net.value
-                    iconColor: "#162E93"
+                    iconColor: "#6F00FF"
+		            // iconColor: "#150050"
+                    // iconColor: "#4A70A9"
+                    // iconColor: "#92EEFF"
+                    // iconColor: "#1A1953"
+                    // iconColor: "#162E93"
                     // iconColor: "#7692FF"
                     // iconColor: "#C8B48A"
                     // iconColor: "#56DFCF"
@@ -237,7 +270,12 @@ Scope {
                 Pill {
                     icon: ""
                     label: ram.value
-                    iconColor: "#2F2FE4"
+                    iconColor: "#3B0270"
+		            // iconColor: "#000000"
+                    // iconColor: "#000000"
+                    // iconColor: "#30AFFF"
+                    // iconColor: "#080616"
+                    // iconColor: "#2F2FE4"
                     // iconColor: "#ABD2FA"
                     // iconColor: "#F5F0E6"
                     // iconColor: "#6BEFA2"
