@@ -1009,6 +1009,9 @@ return {
 
 ### Disable Lualine (Optional)
 - Edit `~/.config/nvim/lua/config/options.lua`
+```bash
+nvim ~/.config/nvim/lua/config/options.lua
+```
 - Add these following lines at the bottom of the file
 - Press `i` to enter `editing mode`
 - Press `Ctrl + shift + v` to `Paste`
