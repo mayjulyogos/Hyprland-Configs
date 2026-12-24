@@ -937,6 +937,7 @@ source ~/.bashrc
 <br>
 
 ## Neovim
+![Neovim](images/Neovim.png)
 ### Installation
 ```bash
 sudo pacman -S --needed neovim git curl ripgrep fd wl-clipboard ttf-jetbrains-mono-nerd
@@ -944,7 +945,8 @@ sudo pacman -S --needed neovim git curl ripgrep fd wl-clipboard ttf-jetbrains-mo
 
 <br>
 
-### LazyVIM Setup
+### LAZYVIM Setup
+![LAZYVIM](images/LAZYVIM.png)
 #### 1. Make a backup of your current Neovim files:
 ```bash
 # required
@@ -976,6 +978,57 @@ rm -rf ~/.config/nvim/.git
 ```bash
 nvim
 ```
+
+<br>
+
+### Colour Themes (Optional)
+- Create `colorscheme.lua` file
+```bash
+nvim ~/.config/nvim/lua/plugins/colorscheme.lua
+```
+
+<br>
+
+- Paste `Your Own Color Theme Configs into the file`
+> Here is an example of using `rose-pine`
+- Press `i` to enter `editing mode`
+- Press `Ctrl + shift + v` to `Paste`
+```bash
+-- lua/plugins/rose-pine.lua
+return {
+  "rose-pine/neovim",
+  name = "rose-pine",
+  config = function()
+    vim.cmd("colorscheme rose-pine")
+  end,
+}
+```
+- Press `Esc` to escape `editing mode`, then press `:wq` to `save` and `quit`
+
+<br>
+
+### Disable Lualine (Optional)
+- Edit `~/.config/nvim/lua/config/options.lua`
+- Add these following lines at the bottom of the file
+- Press `i` to enter `editing mode`
+- Press `Ctrl + shift + v` to `Paste`
+```bash
+vim.opt.laststatus = 0
+vim.opt.cmdheight = 0
+```
+- Press `Esc` to escape `editing mode`, then press `:wq` to `save` and `quit`
+- Create `lualine.lua` file
+```bash
+nvim ~/.config/nvim/lua/plugins/lualine.lua
+```
+- Paste these following lines into the file
+- Press `Ctrl + shift + v` to `Paste`
+```bash
+return {
+  { "nvim-lualine/lualine.nvim", enabled = false },
+}
+```
+- Press `Esc` to escape `editing mode`, then press `:wq` to `save` and `quit`
 
 <br>
 
